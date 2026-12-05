@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Máy tính khoa học online</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {sans: ['Roboto', 'sans-serif']},
+                    colors: {primary: '#fdca1e', 'primary-hover': '#eab308'}
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            font-family: Roboto, sans-serif;
+        }
+
+        button {
+            transition: background .15s, transform .1s;
+        }
+
+        button:active {
+            transform: scale(.96);
+        }
+
+        .calc-btn {
+            min-height: 48px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #f8fafc;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .calc-btn:hover {
+            background: #fef3c7;
+            border-color: #fcd34d;
+        }
+
+        .operator {
+            background: #fff7df;
+            color: #92400e;
+        }
+
+        .function {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .display {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-900">
+    <main class="mx-auto max-w-3xl p-4 sm:p-6">
+        <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+            <div class="mb-5 flex items-center justify-between gap-3">
+                <div>
+                    <h1 class="text-xl font-bold">Máy tính khoa học</h1>
+                    <p class="mt-1 text-sm text-slate-500">Thực hiện phép tính cơ bản và nâng cao</p>
+                </div>
+                <span class="rounded-lg bg-yellow-100 px-3 py-2 text-sm font-bold text-yellow-800">SCIENTIFIC</span>
+            </div>
+
+            <div class="rounded-xl bg-slate-900 p-4 text-right text-white">
+                <div id="modeLabel" class="mb-2 text-xs font-semibold text-yellow-300">DEG • Góc theo độ</div>
+                <div id="expression" class="display min-h-7 break-all text-sm text-slate-400"></div>
+                <div id="result" class="display min-h-12 break-all text-3xl font-bold sm:text-4xl">0</div>
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex gap-2">
+                    <button id="degBtn" class="rounded-lg bg-yellow-400 px-4 py-2 text-sm font-bold">DEG</button>
+                    <button id="radBtn" class="rounded-lg bg-slate-100 px-4 py-2 text-sm font-semibold">RAD</button>
+                </div>
+                <button id="clearHistory" class="text-sm font-semibold text-slate-500 hover:text-red-600">Xóa lịch
+                    sử</button>
+            </div>
+
+            <div class="mt-4 grid grid-cols-4 gap-2 sm:gap-3">
+                <button class="calc-btn function" data-action="sin">sin</button>
+                <button class="calc-btn function" data-action="cos">cos</button>
+                <button class="calc-btn function" data-action="tan">tan</button>
+                <button class="calc-btn operator" data-value="(">(</button>
+
+                <button class="calc-btn function" data-action="asin">sin⁻¹</button>
+                <button class="calc-btn function" data-action="acos">cos⁻¹</button>
+                <button class="calc-btn function" data-action="atan">tan⁻¹</button>
+                <button class="calc-btn operator" data-value=")">)</button>
+
+                <button class="calc-btn function" data-action="sqrt">√</button>
+                <button class="calc-btn function" data-action="square">x²</button>
+                <button class="calc-btn function" data-action="power">xʸ</button>
+                <button class="calc-btn operator" data-value="÷">÷</button>
+
+                <button class="calc-btn function" data-action="log">log</button>
+                <button class="calc-btn function" data-action="ln">ln</button>
+                <button class="calc-btn function" data-action="factorial">n!</button>
+                <button class="calc-btn operator" data-value="×">×</button>
+
+                <button class="calc-btn function" data-action="pi">π</button>
+                <button class="calc-btn function" data-action="e">e</button>
+                <button class="calc-btn operator" data-value="^">^</button>
+                <button class="calc-btn operator" data-value="-">−</button>
+
+                <button class="calc-btn" data-value="7">7</button>
+                <button class="calc-btn" data-value="8">8</button>
+                <button class="calc-btn" data-value="9">9</button>
+                <button class="calc-btn operator" data-value="+">+</button>
+
+                <button class="calc-btn" data-value="4">4</button>
+                <button class="calc-btn" data-value="5">5</button>
+                <button class="calc-btn" data-value="6">6</button>
+                <button class="calc-btn operator" data-action="backspace">⌫</button>
+
+                <button class="calc-btn" data-value="1">1</button>
+                <button class="calc-btn" data-value="2">2</button>
+                <button class="calc-btn" data-value="3">3</button>
+                <button class="calc-btn operator" data-action="clear">AC</button>
+
+                <button class="calc-btn" data-value="0">0</button>
+                <button class="calc-btn" data-value=".">.</button>
+                <button class="calc-btn operator" data-action="sign">±</button>
+                <button class="calc-btn bg-yellow-400 text-base font-bold hover:bg-yellow-500"
+                    data-action="calculate">=</button>
+            </div>
+        </section>
+
+        <section class="mt-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="mb-3 flex items-center justify-between">
+                <h2 class="font-bold">Lịch sử tính toán</h2>
+                <span id="historyCount" class="text-xs text-slate-400">0 phép tính</span>
+            </div>
+            <div id="history" class="space-y-2">
+                <p class="py-4 text-center text-sm text-slate-400">Chưa có phép tính nào</p>
+            </div>
+        </section>
+
+        <p class="mt-5 text-center text-xs text-slate-400">Máy tính khoa học online • Hỗ trợ DEG và RAD</p>
+    </main>
+
+    <script>
+        const expressionEl = document.getElementById('expression');
+        const resultEl = document.getElementById('result');
+        const historyEl = document.getElementById('history');
+        const historyCount = document.getElementById('historyCount');
+        const modeLabel = document.getElementById('modeLabel');
+
+        let expression = '';
+        let answer = 0;
+        let angleMode = 'DEG';
+        let history = [];
+
+        function updateDisplay() {
+            expressionEl.textContent = expression;
+            resultEl.textContent = expression ? expression : '0';
+        }
+
+        function insert(value) {
+            expression += value;
+            updateDisplay();
+        }
+
+        function clearAll() {
+            expression = '';
+            resultEl.textContent = '0';
+            expressionEl.textContent = '';
+        }
+
+        function backspace() {
+            expression = expression.slice(0, -1);
+            updateDisplay();
+        }
+
+        function toggleSign() {
+            if (!expression) {
+                expression = '-';
+            } else if (/^-?\d*\.?\d+$/.test(expression)) {
+                expression = String(-Number(expression));
+            } else {
+                expression = '-(' + expression + ')';
+            }
+            updateDisplay();
+        }
+
+        function factorial(n) {
+            if (!Number.isInteger(n) || n < 0 || n > 170) {
+                throw new Error('Giai thừa chỉ hỗ trợ số nguyên từ 0 đến 170');
+            }
+            let result = 1;
+            for (let i = 2; i <= n; i++) result *= i;
+            return result;
+        }
+
+        function toRadians(value) {
+            return angleMode === 'DEG' ? value * Math.PI / 180 : value;
+        }
+
+        function fromRadians(value) {
+            return angleMode === 'DEG' ? value * 180 / Math.PI : value;
+        }
+
+        function tokenize(input) {
+            const tokens = [];
+            let i = 0;
+
+            while (i < input.length) {
+                const rest = input.slice(i);
+                const char = input[i];
+
+                if (/\s/.test(char)) {
+                    i++;
+                    continue;
+                }
+
+                const number = rest.match(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
+                if (number) {
+                    tokens.push({type: 'number', value: Number(number[0])});
+                    i += number[0].length;
+                    continue;
+                }
+
+                const identifier = rest.match(/^[a-z]+/i);
+                if (identifier) {
+                    const name = identifier[0].toLowerCase();
+                    if (!['sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'sqrt', 'log', 'ln', 'pi', 'e'].includes(name)) {
+                        throw new Error('Hàm không hợp lệ');
+                    }
+                    tokens.push({type: 'name', value: name});
+                    i += identifier[0].length;
+                    continue;
+                }
+
+                if ('+-*/^()%!'.includes(char)) {
+                    tokens.push({type: char === '(' || char === ')' ? char : 'operator', value: char});
+                    i++;
+                    continue;
+                }
+
+                throw new Error('Biểu thức chứa ký tự không hợp lệ');
+            }
+
+            const result = [];
+            for (let j = 0; j < tokens.length; j++) {
+                const current = tokens[j];
+                const previous = result[result.length - 1];
+
+                const previousEndsValue = previous && (
+                    previous.type === 'number' || previous.type === ')' || previous.value === 'pi' || previous.value === 'e' || previous.value === '!'
+                );
+
+                const currentStartsValue = current.type === 'number' || current.type === '(' || current.type === 'name';
+
+                if (previousEndsValue && currentStartsValue) {
+                    result.push({type: 'operator', value: '*'});
+                }
+
+                result.push(current);
+            }
+            return result;
+        }
+
+        function evaluate(input) {
+            const tokens = tokenize(input);
+            let position = 0;
+
+            function peek() {
+                return tokens[position];
+            }
+
+            function consume() {
+                return tokens[position++];
+            }
+
+            function parsePrimary() {
+                const token = consume();
+                if (!token) throw new Error('Biểu thức chưa hoàn chỉnh');
+
+                if (token.type === 'number') return token.value;
+
+                if (token.type === '(') {
+                    const value = parseAddSub();
+                    if (!peek() || consume().type !== ')') throw new Error('Thiếu dấu đóng ngoặc');
+                    return value;
+                }
+
+                if (token.type === 'operator' && (token.value === '+' || token.value === '-')) {
+                    const value = parsePrimary();
+                    return token.value === '-' ? -value : value;
+                }
+
+                if (token.type === 'name') {
+                    const name = token.value;
+
+                    if (name === 'pi') return Math.PI;
+                    if (name === 'e') return Math.E;
+
+                    if (!peek() || peek().type !== '(') throw new Error('Hàm cần có dấu ngoặc');
+
+                    consume();
+                    const value = parseAddSub();
+                    if (!peek() || consume().type !== ')') throw new Error('Thiếu dấu đóng ngoặc');
+
+                    switch (name) {
+                        case 'sin': return Math.sin(toRadians(value));
+                        case 'cos': return Math.cos(toRadians(value));
+                        case 'tan':
+                            if (Math.abs(Math.cos(toRadians(value))) < 1e-12) throw new Error('Giá trị tan không xác định');
+                            return Math.tan(toRadians(value));
+                        case 'asin':
+                            if (Math.abs(value) > 1) throw new Error('Giá trị asin phải từ -1 đến 1');
+                            return fromRadians(Math.asin(value));
+                        case 'acos':
+                            if (Math.abs(value) > 1) throw new Error('Giá trị acos phải từ -1 đến 1');
+                            return fromRadians(Math.acos(value));
+                        case 'atan': return fromRadians(Math.atan(value));
+                        case 'sqrt':
+                            if (value < 0) throw new Error('Không thể tính căn số âm');
+                            return Math.sqrt(value);
+                        case 'log':
+                            if (value <= 0) throw new Error('Log cần số dương');
+                            return Math.log10(value);
+                        case 'ln':
+                            if (value <= 0) throw new Error('Ln cần số dương');
+                            return Math.log(value);
+                    }
+                }
+
+                throw new Error('Biểu thức không hợp lệ');
+            }
+
+            function parsePostfix() {
+                let value = parsePrimary();
+                while (peek() && peek().type === 'operator' && peek().value === '!') {
+                    consume();
+                    value = factorial(value);
+                }
+                return value;
+            }
+
+            function parsePower() {
+                let value = parsePostfix();
+                if (peek() && peek().type === 'operator' && peek().value === '^') {
+                    consume();
+                    value = Math.pow(value, parseUnary());
+                }
+                return value;
+            }
+
+            function parseUnary() {
+                if (peek() && peek().type === 'operator' && (peek().value === '+' || peek().value === '-')) {
+                    const op = consume().value;
+                    const value = parseUnary();
+                    return op === '-' ? -value : value;
+                }
+                return parsePower();
+            }
+
+            function parseMultiplyDivide() {
+                let value = parseUnary();
+                while (peek() && peek().type === 'operator' && ['*', '/'].includes(peek().value)) {
+                    const op = consume().value;
+                    const next = parseUnary();
+                    if (op === '/' && next === 0) throw new Error('Không thể chia cho 0');
+                    value = op === '*' ? value * next : value / next;
+                }
+                return value;
+            }
+
+            function parseAddSub() {
+                let value = parseMultiplyDivide();
+                while (peek() && peek().type === 'operator' && ['+', '-'].includes(peek().value)) {
+                    const op = consume().value;
+                    const next = parseMultiplyDivide();
+                    value = op === '+' ? value + next : value - next;
+                }
+                return value;
+            }
+
+            const result = parseAddSub();
+            if (position !== tokens.length) throw new Error('Biểu thức không hợp lệ');
+            if (!Number.isFinite(result)) throw new Error('Kết quả không hợp lệ');
+            return result;
+        }
+
+        function formatNumber(number) {
+            if (Object.is(number, -0)) number = 0;
+            return Number(number.toPrecision(12)).toLocaleString('vi-VN', {
+                maximumFractionDigits: 10
+            });
+        }
+
+        function calculate() {
+            if (!expression.trim()) return;
+
+            try {
+                const currentExpression = expression;
+                const result = evaluate(currentExpression);
+                answer = result;
+                resultEl.textContent = formatNumber(result);
+                expressionEl.textContent = currentExpression + ' =';
+                history.unshift({
+                    expression: currentExpression,
+                    result: formatNumber(result)
+                });
+                history = history.slice(0, 10);
+                renderHistory();
+                expression = String(result);
+            } catch (error) {
+                resultEl.textContent = error.message || 'Lỗi tính toán';
+            }
+        }
+
+        function renderHistory() {
+            historyCount.textContent = history.length + ' phép tính';
+            historyEl.innerHTML = '';
+
+            if (!history.length) {
+                historyEl.innerHTML = '<p class="py-4 text-center text-sm text-slate-400">Chưa có phép tính nào</p>';
+                return;
+            }
+
+            history.forEach(item => {
+                const row = document.createElement('button');
+                row.className = 'flex w-full items-center justify-between gap-3 rounded-xl bg-slate-50 p-3 text-left hover:bg-yellow-50';
+                const left = document.createElement('span');
+                left.className = 'min-w-0 truncate text-sm text-slate-500';
+                left.textContent = item.expression;
+
+                const right = document.createElement('span');
+                right.className = 'shrink-0 font-bold text-slate-900';
+                right.textContent = '= ' + item.result;
+
+                row.append(left, right);
+                row.addEventListener('click', () => {
+                    expression = String(evaluate(item.expression));
+                    updateDisplay();
+                });
+                historyEl.appendChild(row);
+            });
+        }
+
+        function setMode(mode) {
+            angleMode = mode;
+            modeLabel.textContent = mode + (mode === 'DEG' ? ' • Góc theo độ' : ' • Góc theo radian');
+
+            document.getElementById('degBtn').className = mode === 'DEG'
+                ? 'rounded-lg bg-yellow-400 px-4 py-2 text-sm font-bold'
+                : 'rounded-lg bg-slate-100 px-4 py-2 text-sm font-semibold';
+
+            document.getElementById('radBtn').className = mode === 'RAD'
+                ? 'rounded-lg bg-yellow-400 px-4 py-2 text-sm font-bold'
+                : 'rounded-lg bg-slate-100 px-4 py-2 text-sm font-semibold';
+        }
+
+        function handleAction(action) {
+            switch (action) {
+                case 'clear': clearAll(); break;
+                case 'backspace': backspace(); break;
+                case 'calculate': calculate(); break;
+                case 'sign': toggleSign(); break;
+                case 'sin':
+                case 'cos':
+                case 'tan':
+                case 'asin':
+                case 'acos':
+                case 'atan':
+                case 'sqrt':
+                case 'log':
+                case 'ln':
+                    insert(action + '(');
+                    break;
+                case 'square':
+                    insert('^2');
+                    break;
+                case 'power':
+                    insert('^');
+                    break;
+                case 'factorial':
+                    insert('!');
+                    break;
+                case 'pi':
+                    insert('pi');
+                    break;
+                case 'e':
+                    insert('e');
+                    break;
+            }
+        }
+
+        document.querySelectorAll('[data-value]').forEach(button => {
+            button.addEventListener('click', () => insert(button.dataset.value));
+        });
+
+        document.querySelectorAll('[data-action]').forEach(button => {
+            button.addEventListener('click', () => handleAction(button.dataset.action));
+        });
+
+        document.getElementById('degBtn').addEventListener('click', () => setMode('DEG'));
+        document.getElementById('radBtn').addEventListener('click', () => setMode('RAD'));
+
+        document.getElementById('clearHistory').addEventListener('click', () => {
+            history = [];
+            renderHistory();
+        });
+
+        document.addEventListener('keydown', event => {
+            if (/^[0-9.]$/.test(event.key)) insert(event.key);
+            else if (event.key === '+') insert('+');
+            else if (event.key === '-') insert('-');
+            else if (event.key === '*') insert('*');
+            else if (event.key === '/') {
+                event.preventDefault();
+                insert('/');
+            }
+            else if (event.key === '^') insert('^');
+            else if (event.key === '(' || event.key === ')') insert(event.key);
+            else if (event.key === '!') insert('!');
+            else if (event.key === 'Enter' || event.key === '=') {
+                event.preventDefault();
+                calculate();
+            }
+            else if (event.key === 'Backspace') backspace();
+            else if (event.key === 'Escape') clearAll();
+        });
+
+        renderHistory();
+    </script>
+</body>
+
+</html>
